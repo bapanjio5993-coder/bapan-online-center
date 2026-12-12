@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAPAN ONLINE CENTER | সরকারি প্রকল্প ও অনলাইন সার্ভিস পোর্টাল</title>
+    <!-- Google Fonts: Hind Siliguri for clean Bengali typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: #f1f5f9;
+        }
+        .tab-active {
+            background-color: #1e3a8a;
+            color: #ffffff;
+            border-color: #1e3a8a;
+        }
+        /* Custom Scrollbar for Tabs */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="text-slate-800 flex flex-col min-h-screen">
+
+    <!-- Top Notice Ticker -->
+    <div class="bg-amber-400 text-slate-950 font-semibold text-sm py-1.5 px-4 flex items-center overflow-hidden">
+        <span class="bg-red-600 text-white text-xs px-2 py-0.5 rounded mr-2 shrink-0 uppercase tracking-wider">নতুন আপডেট</span>
+        <marquee behavior="scroll" direction="left" scrollamount="5">
+            বাপন অনলাইন সেন্টারে স্বাগতম! আধার কার্ডে মোবাইল ও ইমেইল লিংক, ভোটার ও প্যান কার্ড সংশোধন, অন্নপূর্ণা যোজনা, ভরসা প্রকল্প ও আবাস যোজনার নতুন লিস্ট ও অনলাইন আবেদনের জন্য আজই যোগাযোগ করুন। কল/হোয়াটসঅ্যাপ: 7001794927
+        </marquee>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="bg-blue-950 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+            <div class="flex items-center gap-3 text-center sm:text-left">
+                <div class="bg-amber-400 text-blue-950 w-12 h-12 rounded-xl flex items-center justify-center text-2xl font-bold shadow">
+                    <i class="fa-solid fa-laptop-file"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold tracking-wide text-amber-400">BAPAN ONLINE CENTER</h1>
+                    <p class="text-xs text-blue-200">বাপন অনলাইন সেন্টার • বৃত্তিহুদা, চাপড়া, নদীয়া (CSC ও ডিজিটাল সেবা কেন্দ্র)</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <a href="https://wa.me/917001794927?text=নমস্কার%20বাপন%20দা,%20আমি%20অনলাইন%20সার্ভিস%20সম্পর্কে%20জানতে%20চাই।" target="_blank" class="bg-green-600 hover:bg-green-500 text-white px-4 py-2 rounded-lg font-semibold text-sm flex items-center gap-2 transition shadow">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp করুন
+                </a>
+                <a href="#contact-section" class="bg-blue-800 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-semibold text-sm transition">
+                    প্রশ্ন করুন
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero & Search Section -->
+    <section class="bg-gradient-to-r from-blue-900 to-indigo-900 text-white py-10 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-2xl sm:text-4xl font-bold mb-3">সরকারি প্রকল্পের খবর, লিস্ট ও ডকুমেন্ট সংশোধনের নির্ভরযোগ্য পোর্টাল</h2>
+            <p class="text-blue-200 text-sm sm:text-base mb-6">অন্নপূর্ণা যোজনা, ভরসা প্রকল্প, আবাস যোজনা, আধার, ভোটার ও প্যান কার্ডের সমস্ত সঠিক তথ্য ও PDF লিস্ট এক জায়গায়।</p>
+            
+            <!-- Search Bar -->
+            <div class="relative max-w-xl mx-auto">
+                <input type="text" id="searchInput" onkeyup="filterPosts()" placeholder="খুঁজুন (যেমন: আবাস যোজনা, আধার ইমেইল, ভরসা প্রকল্প, PDF লিস্ট)..." class="w-full py-3.5 pl-5 pr-12 rounded-full text-slate-900 font-medium shadow-xl focus:outline-none focus:ring-4 focus:ring-amber-400">
+                <i class="fa-solid fa-magnifying-glass absolute right-5 top-4 text-slate-400 text-lg"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Area -->
+    <main class="max-w-6xl mx-auto px-4 py-8 flex-grow w-full">
+        
+        <!-- Dynamic Category Tabs -->
+        <div class="flex items-center justify-between mb-2">
+            <h3 class="text-lg font-bold text-slate-700"><i class="fa-solid fa-layer-group text-blue-900 mr-1"></i> ক্যাটাগরি বেছে নিন:</h3>
+            <button onclick="openAdminModal()" class="text-xs bg-slate-200 hover:bg-slate-300 text-slate-700 px-3 py-1 rounded-md font-semibold transition">
+                <i class="fa-solid fa-plus"></i> নতুন পোস্ট / ট্যাব যোগ করুন
+            </button>
+        </div>
+
+        <div id="categoryTabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-4 mb-6 border-b border-slate-300">
+            <!-- Tabs will be rendered dynamically via JS -->
+        </div>
+
+        <!-- Posts / Updates Grid -->
+        <div id="postsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Cards will be rendered dynamically via JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-12 bg-white rounded-2xl shadow-sm border border-slate-200">
+            <i class="fa-regular fa-folder-open text-5xl text-slate-300 mb-3"></i>
+            <p class="text-lg font-semibold text-slate-600">এই ক্যাটাগরিতে কোনো পোস্ট বা তথ্য খুঁজে পাওয়া যায়নি।</p>
+        </div>
+
+        <!-- Quick Services Overview -->
+        <section class="mt-14 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+            <div class="text-center mb-8">
+                <span class="bg-blue-100 text-blue-900 text-xs font-bold px-3 py-1 rounded-full">আমাদের পরিষেবাসমূহ</span>
+                <h3 class="text-2xl font-bold text-slate-900 mt-2">বাপন অনলাইন সেন্টারে যেসব কাজ করা হয়</h3>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-blue-300 transition">
+                    <i class="fa-solid fa-id-card text-3xl text-blue-700 mb-2"></i>
+                    <h4 class="font-bold text-slate-800">আধার কার্ড আপডেট</h4>
+                    <p class="text-xs text-slate-500 mt-1">মোবাইল ও ইমেইল লিংক, বায়োমেট্রিক ও ঠিকানা সংশোধন</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-blue-300 transition">
+                    <i class="fa-solid fa-address-card text-3xl text-emerald-600 mb-2"></i>
+                    <h4 class="font-bold text-slate-800">ভোটার ও প্যান কার্ড</h4>
+                    <p class="text-xs text-slate-500 mt-1">নতুন আবেদন, নাম/জন্মতারিখ সংশোধন ও আধার লিংক</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-blue-300 transition">
+                    <i class="fa-solid fa-hand-holding-heart text-3xl text-amber-600 mb-2"></i>
+                    <h4 class="font-bold text-slate-800">সরকারি প্রকল্প</h4>
+                    <p class="text-xs text-slate-500 mt-1">অন্নপূর্ণা, ভরসা প্রকল্প, আবাস যোজনা, রেশন কার্ড ও কৃষক বন্ধু</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-blue-300 transition">
+                    <i class="fa-solid fa-building-columns text-3xl text-purple-600 mb-2"></i>
+                    <h4 class="font-bold text-slate-800">ব্যাংকিং ও অন্যান্য</h4>
+                    <p class="text-xs text-slate-500 mt-1">আধারের মাধ্যমে টাকা তোলা (AePS), চাকরির ফর্ম ফিলাপ ও CMO অভিযোগ</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ask a Question / Contact Section -->
+        <section id="contact-section" class="mt-12 bg-blue-950 text-white rounded-2xl p-6 sm:p-8 shadow-lg">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h3 class="text-2xl font-bold text-amber-400 mb-2">আপনার কোনো প্রশ্ন বা জিজ্ঞাসা আছে?</h3>
+                    <p class="text-blue-200 text-sm mb-4">সরকারি প্রকল্প, ডকুমেন্ট সংশোধন বা লিস্ট সম্পর্কে কিছু জানার থাকলে পাশের ফর্মটি পূরণ করে সরাসরি আমাদের হোয়াটসঅ্যাপে পাঠিয়ে দিন।</p>
+                    <ul class="space-y-2 text-sm text-blue-100">
+                        <li><i class="fa-solid fa-location-dot text-amber-400 w-5"></i> বৃত্তিহুদা, তালুখুদা, চাপড়া, নদীয়া (PIN - 741123)</li>
+                        <li><i class="fa-solid fa-phone text-amber-400 w-5"></i> +91 7001794927</li>
+                        <li><i class="fa-solid fa-clock text-amber-400 w-5"></i> প্রতিদিন সকাল ৯টা থেকে রাত ৯টা পর্যন্ত খোলা</li>
+                    </ul>
+                </div>
+                <form onsubmit="sendQuestionToWhatsApp(event)" class="bg-white text-slate-800 p-5 rounded-xl space-y-3 shadow">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">আপনার নাম *</label>
+                        <input type="text" id="qName" required placeholder="আপনার পুরো নাম লিখুন" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-blue-600">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">কোন বিষয়ে জানতে চান? *</label>
+                        <select id="qTopic" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-blue-600">
+                            <option value="আধার/ভোটার/প্যান সংশোধন">আধার / ভোটার / প্যান কার্ড সংশোধন</option>
+                            <option value="অন্নপূর্ণা / ভরসা / আবাস যোজনা">অন্নপূর্ণা / ভরসা / আবাস যোজনা</option>
+                            <option value="PDF লিস্ট সংক্রান্ত">PDF লিস্ট সংক্রান্ত তথ্য</option>
+                            <option value="রেশন কার্ড / চাকরির ফর্ম">রেশন কার্ড / চাকরির ফর্ম ফিলাপ</option>
+                            <option value="অন্যান্য প্রশ্ন">অন্যান্য প্রশ্ন</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">আপনার প্রশ্নটি বিস্তারিত লিখুন *</label>
+                        <textarea id="qMessage" rows="3" required placeholder="আপনার সমস্যা বা প্রশ্নটি এখানে লিখুন..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-blue-600"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2.5 rounded-lg text-sm flex items-center justify-center gap-2 transition">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> হোয়াটসঅ্যাপে প্রশ্ন পাঠান
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 text-xs py-6 px-4 mt-12">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3">
+            <p>© 2026 <strong>BAPAN ONLINE CENTER</strong> (বাপন অনলাইন সেন্টার)। সর্বস্বত্ব সংরক্ষিত।</p>
+            <div class="flex items-center gap-4">
+                <button onclick="openAdminModal()" class="text-slate-400 hover:text-amber-400 underline">Admin Panel</button>
+                <button onclick="resetDefaultData()" class="text-slate-500 hover:text-red-400">Reset Data</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Post Details Modal -->
+    <div id="detailModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeDetailModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span id="modalCategory" class="bg-blue-100 text-blue-900 text-xs font-bold px-2.5 py-1 rounded"></span>
+            <h3 id="modalTitle" class="text-xl font-bold text-slate-900 mt-2 mb-2"></h3>
+            <p id="modalDate" class="text-xs text-slate-400 mb-4"></p>
+            <div id="modalContent" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line mb-5 bg-slate-50 p-4 rounded-xl border border-slate-200"></div>
+            
+            <div id="modalPdfBox" class="hidden mb-4">
+                <a id="modalPdfLink" href="#" target="_blank" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 px-4 rounded-lg text-sm flex items-center justify-center gap-2 transition">
+                    <i class="fa-solid fa-file-pdf text-lg"></i> PDF লিস্ট / ফর্ম ডাউনলোড করুন
+                </a>
+            </div>
+
+            <a id="modalWhatsappBtn" href="#" target="_blank" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2.5 px-4 rounded-lg text-sm flex items-center justify-center gap-2 transition">
+                <i class="fa-brands fa-whatsapp text-lg"></i> এই সার্ভিসটির জন্য যোগাযোগ করুন
+            </a>
+        </div>
+    </div>
+
+    <!-- Admin Add Post / Tab Modal -->
+    <div id="adminModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeAdminModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-xl font-bold text-blue-950 mb-1"><i class="fa-solid fa-user-shield mr-1"></i> অ্যাডমিন কন্ট্রোল প্যানেল</h3>
+            <p class="text-xs text-slate-500 mb-4">এখান থেকে নতুন ট্যাব (ক্যাটাগরি) এবং নতুন স্কিম/সার্ভিস আপডেট যোগ করুন।</p>
+
+            <!-- Add New Tab Section -->
+            <div class="bg-slate-100 p-3 rounded-xl mb-5 border border-slate-200">
+                <label class="block text-xs font-bold text-slate-700 mb-1">নতুন ট্যাব / ক্যাটাগরি যোগ করুন (যেমন: লক্ষ্মীর ভাণ্ডার)</label>
+                <div class="flex gap-2">
+                    <input type="text" id="newTabName" placeholder="ট্যাবের নাম লিখুন..." class="flex-grow px-3 py-1.5 border border-slate-300 rounded-lg text-sm">
+                    <button onclick="addNewTab()" class="bg-blue-900 text-white px-4 py-1.5 rounded-lg text-sm font-semibold hover:bg-blue-800">যোগ করুন</button>
+                </div>
+            </div>
+
+            <!-- Add New Post Form -->
+            <form onsubmit="addNewPost(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">ক্যাটাগরি / ট্যাব বেছে নিন *</label>
+                    <select id="postCategory" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"></select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">পোস্টের শিরোনাম (Title) *</label>
+                    <input type="text" id="postTitle" required placeholder="যেমন: আবাস যোজনার নতুন ফাইনাল লিস্ট ২০২৬" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">বিস্তারিত তথ্য ও প্রয়োজনীয় ডকুমেন্ট *</label>
+                    <textarea id="postDesc" rows="4" required placeholder="কীভাবে আবেদন করবেন, কী কী ডকুমেন্ট লাগবে তা লিখুন..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">PDF লিস্ট বা ওয়েবসাইট লিংক (ঐচ্ছিক)</label>
+                    <input type="url" id="postPdf" placeholder="https://drive.google.com/..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+                </div>
+                <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-2.5 rounded-lg text-sm transition">
+                    <i class="fa-solid fa-paper-plane mr-1"></i> ওয়েবসাইটে পাবলিশ করুন
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Default Tabs (আপনি চাইলে কোডেও সরাসরি নাম যোগ করতে পারেন)
+        const defaultTabs = [
+            "সব আপডেট",
+            "ভরসা প্রকল্প",
+            "আবাস যোজনা",
+            "অন্নপূর্ণা যোজনা",
+            "আধার ও ভোটার আপডেট",
+            "প্যান ও রেশন কার্ড",
+            "PDF লিস্ট"
+        ];
+
+        // Default Posts (প্রাথমিক তথ্যসমূহ)
+        const initialPosts = [
+            {
+                id: 1,
+                category: "ভরসা প্রকল্প",
+                title: "ভরসা প্রকল্পের নতুন আবেদন ও স্ট্যাটাস চেক আপডেট",
+                date: "১২ ডিসেম্বর, ২০২৬",
+                desc: "ভরসা প্রকল্পে আবেদন করার জন্য প্রয়োজনীয় ডকুমেন্ট:\n১. আধার কার্ড ও ভোটার কার্ড\n২. ব্যাংকের পাসবুক (আধার লিংক থাকা বাধ্যতামূলক)\n৩. রঙিন পাসপোর্ট সাইজ ছবি ও মোবাইল নম্বর।\n\nঅনলাইনে নির্ভুলভাবে আবেদন করতে আজই বাপন অনলাইন সেন্টারে আসুন।",
+                pdfUrl: ""
+            },
+            {
+                id: 2,
+                category: "আবাস যোজনা",
+                title: "বাংলা আবাস যোজনা (PMAY-G) নতুন উপভোক্তা PDF লিস্ট",
+                date: "১১ ডিসেম্বর, ২০২৬",
+                desc: "চাপড়া ব্লকের অন্তর্গত গ্রাম পঞ্চায়েতগুলির আবাস যোজনার নতুন সার্ভে লিস্ট প্রকাশিত হয়েছে। আপনার নাম লিস্টে আছে কি না তা নিচের PDF ডাউনলোড বাটনে ক্লিক করে দেখে নিন অথবা আমাদের সেন্টারে এসে চেক করান।",
+                pdfUrl: "https://wbprd.gov.in/"
+            },
+            {
+                id: 3,
+                category: "অন্নপূর্ণা যোজনা",
+                title: "অন্নপূর্ণা যোজনায় টাকা না ঢুকলে CMO অভিযোগ ও e-KYC পদ্ধতি",
+                date: "১০ ডিসেম্বর, ২০২৬",
+                desc: "সমস্ত ডকুমেন্ট সঠিক থাকা সত্ত্বেও যাদের অ্যাকাউন্টে অন্নপূর্ণা যোজনার টাকা আসেনি, তারা আধার e-KYC স্ট্যাটাস এবং ব্যাংক NPCI লিংক চেক করুন। প্রয়োজনে CMO পোর্টালে অভিযোগ নথিভুক্ত করতে আমাদের সাথে যোগাযোগ করুন।",
+                pdfUrl: ""
+            },
+            {
+                id: 4,
+                category: "আধার ও ভোটার আপডেট",
+                title: "আধার কার্ডে ইমেইল আইডি ও মোবাইল নম্বর যোগ এবং ভোটার কার্ড সংশোধন",
+                date: "০৯ ডিসেম্বর, ২০২৬",
+                desc: "এখন আধার কার্ডে নতুন মোবাইল নম্বর ও ইমেইল আইডি লিংক করা হচ্ছে। এছাড়া ভোটার কার্ডের নাম, ঠিকানা, বয়স সংশোধন (Form 8) এবং ডিজিটাল ভোটার কার্ড ডাউনলোডের কাজ দ্রুততার সাথে করা হয়।",
+                pdfUrl: ""
+            },
+            {
+                id: 5,
+                category: "প্যান ও রেশন কার্ড",
+                title: "নতুন প্যান কার্ড (PAN) ও রেশন কার্ডের ফ্যামিলি আলাদা / সংশোধন",
+                date: "০৮ ডিসেম্বর, ২০২৬",
+                desc: "মাত্র ৩-৪ দিনে ই-প্যান কার্ড এবং স্মার্ট রেশন কার্ড (Smart PDS 2.0) সংক্রান্ত যেকোনো কাজ যেমন— নতুন সদস্য যোগ, আধার লিংক ও কার্ড ট্রান্সফার করা হয়।",
+                pdfUrl: ""
+            },
+            {
+                id: 6,
+                category: "PDF লিস্ট",
+                title: "সরকারি প্রকল্প ও ফর্ম ফিলাপের জরুরি PDF ফর্ম ডাউনলোড",
+                date: "০৭ ডিসেম্বর, ২০২৬",
+                desc: "ইনকাম সার্টিফিকেট, রেসিডেন্সিয়াল সার্টিফিকেট এবং বিভিন্ন সরকারি প্রকল্পের সেলফ ডিক্লারেশন ফর্মের PDF নিচে দেওয়া হলো।",
+                pdfUrl: "https://edistrict.wb.gov.in/"
+            }
+        ];
+
+        // Load data from LocalStorage or use defaults
+        let tabs = JSON.parse(localStorage.getItem('bapan_tabs')) || defaultTabs;
+        let posts = JSON.parse(localStorage.getItem('bapan_posts')) || initialPosts;
+        let currentTab = "সব আপডেট";
+
+        // Render Tabs
+        function renderTabs() {
+            const tabContainer = document.getElementById('categoryTabs');
+            const postCatSelect = document.getElementById('postCategory');
+            tabContainer.innerHTML = '';
+            postCatSelect.innerHTML = '';
+
+            tabs.forEach(tab => {
+                // Render Horizontal Tab Button
+                const btn = document.createElement('button');
+                btn.className = `px-4 py-2 rounded-full text-sm font-semibold border transition shrink-0 ${currentTab === tab ? 'tab-active shadow-md' : 'bg-white text-slate-700 border-slate-300 hover:bg-blue-50'}`;
+                btn.innerText = tab;
+                btn.onclick = () => {
+                    currentTab = tab;
+                    renderTabs();
+                    filterPosts();
+                };
+                tabContainer.appendChild(btn);
+
+                // Populate Admin Select Dropdown (skip "সব আপডেট")
+                if (tab !== "সব আপডেট") {
+                    const option = document.createElement('option');
+                    option.value = tab;
+                    option.innerText = tab;
+                    postCatSelect.appendChild(option);
+                }
+            });
+        }
+
+        // Render Posts
+        function filterPosts() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const container = document.getElementById('postsContainer');
+            const emptyState = document.getElementById('emptyState');
+            container.innerHTML = '';
+
+            const filtered = posts.filter(post => {
+                const matchesTab = (currentTab === "সব আপডেট") || (post.category === currentTab);
+                const matchesSearch = post.title.toLowerCase().includes(query) || post.desc.toLowerCase().includes(query) || post.category.toLowerCase().includes(query);
+                return matchesTab && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                filtered.forEach(post => {
+                    const card = document.createElement('div');
+                    card.className = "bg-white rounded-2xl p-5 shadow-sm border border-slate-200 hover:shadow-md transition flex flex-col justify-between";
+                    
+                    const pdfBadge = post.pdfUrl 
+                        ? `<span class="bg-red-100 text-red-700 text-xs font-bold px-2 py-0.5 rounded flex items-center gap-1"><i class="fa-solid fa-file-pdf"></i> PDF যুক্ত আছে</span>` 
+                        : '';
+
+                    card.innerHTML = `
+                        <div>
+                            <div class="flex justify-between items-center gap-2 mb-3">
+                                <span class="bg-blue-100 text-blue-900 text-xs font-bold px-2.5 py-1 rounded-md">${post.category}</span>
+                                ${pdfBadge}
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 mb-2 leading-snug">${post.title}</h4>
+                            <p class="text-sm text-slate-600 line-clamp-3 mb-4">${post.desc}</p>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-400 mb-3 flex justify-between items-center">
+                                <span><i class="fa-regular fa-calendar mr-1"></i> ${post.date}</span>
+                                <button onclick="deletePost(${post.id})" class="text-slate-300 hover:text-red-500" title="ডিলিট করুন"><i class="fa-solid fa-trash-can"></i></button>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="openDetailModal(${post.id})" class="flex-grow bg-blue-950 hover:bg-blue-800 text-white text-sm font-semibold py-2 px-3 rounded-lg transition">
+                                    বিস্তারিত দেখুন
+                                </button>
+                                ${post.pdfUrl ? `<a href="${post.pdfUrl}" target="_blank" class="bg-red-600 hover:bg-red-700 text-white text-sm font-semibold py-2 px-3 rounded-lg transition flex items-center justify-center" title="PDF ডাউনলোড"><i class="fa-solid fa-download"></i></a>` : ''}
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            }
+        }
+
+        // Open Post Detail Modal
+        function openDetailModal(id) {
+            const post = posts.find(p => p.id === id);
+            if (!post) return;
+
+            document.getElementById('modalCategory').innerText = post.category;
+            document.getElementById('modalTitle').innerText = post.title;
+            document.getElementById('modalDate').innerText = "প্রকাশিত: " + post.date;
+            document.getElementById('modalContent').innerText = post.desc;
+
+            const pdfBox = document.getElementById('modalPdfBox');
+            if (post.pdfUrl) {
+                pdfBox.classList.remove('hidden');
+                document.getElementById('modalPdfLink').href = post.pdfUrl;
+            } else {
+                pdfBox.classList.add('hidden');
+            }
+
+            const waText = encodeURIComponent(`নমস্কার বাপন দা, আমি আপনার ওয়েবসাইটে "${post.title}" বিষয়টি দেখলাম। এই সার্ভিসটি সম্পর্কে জানতে চাই।`);
+            document.getElementById('modalWhatsappBtn').href = `https://wa.me/917001794927?text=${waText}`;
+
+            document.getElementById('detailModal').classList.remove('hidden');
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detailModal').classList.add('hidden');
+        }
+
+        // Admin Modal Controls
+        function openAdminModal() {
+            const pass = prompt("অ্যাডমিন পাসওয়ার্ড দিন (ডিফল্ট পাসওয়ার্ড: 7001):");
+            if (pass === "7001") {
+                document.getElementById('adminModal').classList.remove('hidden');
+            } else if (pass !== null) {
+                alert("ভুল পাসওয়ার্ড!");
+            }
+        }
+
+        function closeAdminModal() {
+            document.getElementById('adminModal').classList.add('hidden');
+        }
+
+        // Add New Tab
+        function addNewTab() {
+            const input = document.getElementById('newTabName');
+            const name = input.value.trim();
+            if (name && !tabs.includes(name)) {
+                tabs.push(name);
+                localStorage.setItem('bapan_tabs', JSON.stringify(tabs));
+                input.value = '';
+                renderTabs();
+                alert(`"${name}" ট্যাবটি সফলভাবে যুক্ত হয়েছে!`);
+            }
+        }
+
+        // Add New Post
+        function addNewPost(e) {
+            e.preventDefault();
+            const category = document.getElementById('postCategory').value;
+            const title = document.getElementById('postTitle').value;
+            const desc = document.getElementById('postDesc').value;
+            const pdfUrl = document.getElementById('postPdf').value;
+
+            const today = new Date().toLocaleDateString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric' });
+
+            const newPost = {
+                id: Date.now(),
+                category,
+                title,
+                date: today,
+                desc,
+                pdfUrl
+            };
+
+            posts.unshift(newPost);
+            localStorage.setItem('bapan_posts', JSON.stringify(posts));
+            
+            e.target.reset();
+            closeAdminModal();
+            currentTab = "সব আপডেট";
+            renderTabs();
+            filterPosts();
+            alert("নতুন আপডেট সফলভাবে পাবলিশ হয়েছে!");
+        }
+
+        // Delete Post
+        function deletePost(id) {
+            const pass = prompt("পোস্টটি ডিলিট করতে অ্যাডমিন পাসওয়ার্ড দিন (7001):");
+            if (pass === "7001") {
+                posts = posts.filter(p => p.id !== id);
+                localStorage.setItem('bapan_posts', JSON.stringify(posts));
+                filterPosts();
+            }
+        }
+
+        // Reset Default Data
+        function resetDefaultData() {
+            if (confirm("আপনি কি সব ডেটা আগের ডিফল্ট অবস্থায় ফিরিয়ে আনতে চান?")) {
+                localStorage.removeItem('bapan_tabs');
+                localStorage.removeItem('bapan_posts');
+                tabs = [...defaultTabs];
+                posts = [...initialPosts];
+                renderTabs();
+                filterPosts();
+            }
+        }
+
+        // Send Customer Question to WhatsApp
+        function sendQuestionToWhatsApp(e) {
+            e.preventDefault();
+            const name = document.getElementById('qName').value;
+            const topic = document.getElementById('qTopic').value;
+            const message = document.getElementById('qMessage').value;
+
+            const fullText = `নমস্কার বাপন অনলাইন সেন্টার,%0A*নাম:* ${name}%0A*বিষয়:* ${topic}%0A*প্রশ্ন:* ${message}`;
+            window.open(`https://wa.me/917001794927?text=${fullText}`, '_blank');
+        }
+
+        // Initial Render
+        renderTabs();
+        filterPosts();
+    </script>
+</body>
+</html>
